@@ -68,7 +68,7 @@ class IntelligentPaddingEnv:
             evaluator if evaluator is not None else Probabilistic_IDS_Evaluator()
         )
 
-        self.step_penalty = 0.1
+        self.step_penalty = 1.0
         self.success_reward = 15.0
 
         time_vocab_len = len(self.time_vocab)
@@ -367,7 +367,7 @@ class IntelligentPaddingEnv:
             self.prev_score = current_score
 
         eval_mode = getattr(self.evaluator, "mode", "score_based")
-        step_penalty = getattr(self, "step_penalty", 0.1)
+        step_penalty = getattr(self, "step_penalty", 1.0)
         success_reward = getattr(self, "success_reward", 15.0)
         reward = -step_penalty
         done = False
